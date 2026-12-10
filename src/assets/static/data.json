@@ -166,26 +166,10 @@
     }
   },
   "regions": [
-    {
-      "name": "Indonesia",
-      "visits": 1025,
-      "color": "#6366f1"
-    },
-    {
-      "name": "Europe",
-      "visits": 862,
-      "color": "#34d399"
-    },
-    {
-      "name": "India",
-      "visits": 625,
-      "color": "#22d3ee"
-    },
-    {
-      "name": "America",
-      "visits": 375,
-      "color": "#f43f5e"
-    }
+    { "name": "Indonesia", "flag": "id", "percent": 32.5, "visits": 1200, "color": "#8b5cf6" },
+    { "name": "Europe", "flag": "eu", "percent": 28.1, "visits": 1000, "color": "#3b82f6" },
+    { "name": "India", "flag": "in", "percent": 25.7, "visits": 945, "color": "#2dd4bf" },
+    { "name": "America", "flag": "us", "percent": 13.7, "visits": 505, "color": "#fb923c" }
   ],
   "comments": [
     {
@@ -279,13 +263,9 @@
     }
   ],
   "visitors": {
-    "labels": [
-      "Male",
-      "Female"
-    ],
-    "values": [
-      70,
-      30
-    ]
+    "labels": ["Male", "Female"],
+    "values": [756000, 454000],
+    "colors": ["#8b5cf6", "#22d3ee"],
+    "trend": { "value": "+12.8%", "label": "vs. previous period", "spark": [10, 14, 12, 18, 16, 22, 28] }
   }
 }
