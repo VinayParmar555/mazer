@@ -156,7 +156,7 @@ function renderCharts(data) {
     fill: area,
     markers: { size: 0, strokeColors: "#0b0b14", hover: { size: 5 } },
     legend: { position: "bottom", markers: { shape: "circle" } },
-    grid: { borderColor: "#2a2a40", strokeDashArray: 4 },
+    grid: { borderColor: "rgba(128,128,160,.25)", strokeDashArray: 4 },
     tooltip: {
       theme: "dark",
       x: { formatter: (_, o) => `${o.w.globals.categoryLabels?.[o.dataPointIndex] ?? o.w.globals.labels?.[o.dataPointIndex] ?? ""}${yearSuffix}` },
