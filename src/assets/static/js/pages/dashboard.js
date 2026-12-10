@@ -17,6 +17,16 @@ const trend = (t) => {
   return `<span class="trend${down ? " down" : ""}"><i class="bi bi-arrow-${down ? "down" : "up"}"></i> ${esc(t)}</span>`
 }
 
+// one message row; `when` overrides the default "<ago> ago" label (used for messages sent from the compose box)
+const messageRow = (m) => `
+    <div class="d-flex gap-3 mb-3">
+      <div class="avatar avatar-lg face align-self-start"><img src="${face(m.face)}" alt=""></div>
+      <div class="flex-grow-1">
+        <div class="d-flex justify-content-between"><strong>${esc(m.name)}</strong><small class="text-muted">${esc(m.when ?? `${m.ago} ago`)}</small></div>
+        <small class="text-muted">${esc(m.text)}</small>
+      </div>
+    </div>`
+
 function renderLists(data) {
   fill("stats", data.stats, (s, i) => `
     <div class="col-12 col-sm-6 col-xl-3">
@@ -61,14 +71,7 @@ function renderLists(data) {
     </div>
     <a href="#" class="btn btn-sm btn-outline-secondary rounded-pill w-100">View Profile <i class="bi bi-arrow-right"></i></a>`)
 
-  fill("messages", data.messages, (m) => `
-    <div class="d-flex gap-3 mb-3">
-      <div class="avatar avatar-lg face align-self-start"><img src="${face(m.face)}" alt=""></div>
-      <div class="flex-grow-1">
-        <div class="d-flex justify-content-between"><strong>${esc(m.name)}</strong><small class="text-muted">${esc(m.ago)} ago</small></div>
-        <small class="text-muted">${esc(m.text)}</small>
-      </div>
-    </div>`)
+  fill("messages", data.messages, messageRow)
 
   fill("top-content", data.topContent, (c) => `
     <div class="d-flex align-items-center gap-3 py-2">
@@ -183,6 +186,83 @@ function renderCharts(data) {
   }).render()
 }
 
+// search, bell dropdown and compose box all work on the data already loaded from data.json (no server)
+function wireInteractions(data) {
+  // search: filters messages, comments and top content as you type; Esc clears it
+  const box = document.getElementById("global-search")
+  const status = document.getElementById("search-status")
+  const lists = ["messages", "comments", "top-content"].map((id) => document.getElementById(id))
+  const runSearch = () => {
+    const raw = box.value.trim()
+    const q = raw.toLowerCase()
+    let shown = 0
+    lists.forEach((list) => {
+      Array.from(list.children).forEach((row) => {
+        const hide = q !== "" && !row.textContent.toLowerCase().includes(q)
+        row.classList.toggle("d-none", hide)
+        if (!hide) shown++
+      })
+    })
+    status.textContent = q === "" ? "" : shown ? `${shown} result${shown === 1 ? "" : "s"} for "${raw}"` : `No results for "${raw}"`
+  }
+  box.addEventListener("input", runSearch)
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      box.value = ""
+      runSearch()
+    }
+  })
+
+  // bell: dropdown of notifications; opening it clears the red dot
+  const bell = document.getElementById("bell")
+  const menu = document.getElementById("notif-menu")
+  menu.innerHTML =
+    `<div class="px-2 pt-1 pb-2 small fw-bold">Notifications</div>` +
+    data.notifications.map((n) => `
+      <div class="notif-item">
+        <i class="bi bi-${esc(n.icon)}" style="color:${esc(n.color)}"></i>
+        <div><div class="small">${esc(n.text)}</div><small class="text-muted">${esc(n.ago)} ago</small></div>
+      </div>`).join("")
+  const closeMenu = () => {
+    menu.classList.add("d-none")
+    bell.setAttribute("aria-expanded", "false")
+  }
+  bell.addEventListener("click", (e) => {
+    e.stopPropagation()
+    const open = menu.classList.toggle("d-none") === false
+    bell.setAttribute("aria-expanded", String(open))
+    if (open) bell.classList.add("read")
+  })
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target)) closeMenu()
+  })
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu()
+  })
+
+  // Start Conversation: opens a small form; sending adds the message to the top of the list
+  const chat = document.getElementById("start-chat")
+  const form = document.getElementById("compose")
+  const to = document.getElementById("compose-to")
+  const text = document.getElementById("compose-text")
+  data.messages.forEach((m) => to.add(new Option(m.name, m.name)))
+  chat.addEventListener("click", () => {
+    form.classList.toggle("d-none")
+    if (!form.classList.contains("d-none")) text.focus()
+  })
+  form.addEventListener("submit", (e) => {
+    e.preventDefault()
+    const msg = text.value.trim()
+    if (!msg) return
+    document.getElementById("messages").insertAdjacentHTML(
+      "afterbegin",
+      messageRow({ name: `You → ${to.value}`, face: data.viewer.face, when: "just now", text: msg })
+    )
+    text.value = ""
+    form.classList.add("d-none")
+  })
+}
+
 async function loadDashboard() {
   try {
     const res = await fetch(DATA_URL)
@@ -191,6 +271,7 @@ async function loadDashboard() {
     renderHeader(data)
     renderLists(data)
     renderCharts(data)
+    wireInteractions(data)
   } catch (err) {
     console.error(err)
     const box = document.getElementById("load-error")

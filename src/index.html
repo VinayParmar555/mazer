@@ -35,6 +35,12 @@
     .bell { position: relative; border-radius: 12px; }
     .bell::after { content: ""; position: absolute; top: 6px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #f43f5e; }
     .viewer-face { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    .bell.read::after { display: none; }
+    .notif-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: 85vw; z-index: 1000; padding: .6rem .4rem .4rem; border-radius: 14px; background: var(--bs-body-bg, #fff); border: 1px solid rgba(128,128,160,.3); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    html[data-bs-theme="dark"] .notif-menu { background: #12121e; }
+    .notif-item { display: flex; gap: .65rem; padding: .5rem .6rem; border-radius: 10px; }
+    .notif-item:hover { background: rgba(128,128,160,.12); }
+    .notif-item > i { font-size: 1rem; margin-top: .15rem; }
 
     /* stat cards + user card */
     .trend.down { color: #f43f5e; background: rgba(244,63,94,.12); }
@@ -90,11 +96,15 @@
             <input type="search" id="global-search" class="form-control" placeholder="Search anything..." aria-label="Search">
             <kbd id="search-hint">Ctrl K</kbd>
         </div>
-        <button type="button" class="btn btn-outline-secondary bell" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+        <div class="position-relative">
+            <button type="button" id="bell" class="btn btn-outline-secondary bell" aria-label="Notifications" aria-expanded="false" aria-controls="notif-menu"><i class="bi bi-bell"></i></button>
+            <div id="notif-menu" class="notif-menu d-none"></div>
+        </div>
         <img id="viewer-face" class="viewer-face" src="assets/static/images/faces/2.jpg" alt="Your profile">
     </div>
 </div>
 <div class="page-content">
+    <small id="search-status" class="text-muted d-block mb-2" aria-live="polite"></small>
     <div class="alert alert-danger d-none" id="load-error" role="alert"></div>
     <section class="row">
         <div class="col-12 col-lg-9">
@@ -163,7 +173,12 @@
                 </div>
                 <div class="card-body">
                     <div id="messages"></div>
-                    <button type="button" class="btn btn-glow w-100 py-2"><i class="bi bi-chat"></i> Start Conversation</button>
+                    <button type="button" id="start-chat" class="btn btn-glow w-100 py-2"><i class="bi bi-chat"></i> Start Conversation</button>
+                    <form id="compose" class="d-none mt-3">
+                        <select id="compose-to" class="form-select form-select-sm mb-2" aria-label="Recipient"></select>
+                        <textarea id="compose-text" class="form-control form-control-sm mb-2" rows="2" maxlength="200" placeholder="Write a message..." required></textarea>
+                        <button type="submit" class="btn btn-sm btn-glow w-100">Send</button>
+                    </form>
                 </div>
             </div>
             <div class="card rise promo">

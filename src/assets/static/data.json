@@ -241,6 +241,12 @@
       "spark": [6, 5, 8, 7, 10, 9, 13]
     }
   ],
+  "notifications": [
+    { "icon": "heart-fill", "color": "#f43f5e", "text": "Rani Jhadav liked your post", "ago": "5m" },
+    { "icon": "person-plus-fill", "color": "#38bdf8", "text": "You have 24 new followers", "ago": "1h" },
+    { "icon": "chat-dots-fill", "color": "#a78bfa", "text": "Hank Schrader sent you a message", "ago": "2h" },
+    { "icon": "graph-up-arrow", "color": "#34d399", "text": "Your post reached 2.4k views", "ago": "1d" }
+  ],
   "quickActions": [
     { "label": "Create Post", "icon": "pencil-fill", "color": "#a78bfa" },
     { "label": "Upload Media", "icon": "image", "color": "#38bdf8" },
