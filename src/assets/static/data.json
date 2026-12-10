@@ -1,0 +1,285 @@
+{
+  "stats": [
+    {
+      "label": "Profile Views",
+      "value": 552000,
+      "trend": "+12.8%",
+      "color": "purple",
+      "icon": "Show",
+      "spark": [
+        12,
+        18,
+        15,
+        26,
+        22,
+        24,
+        31
+      ]
+    },
+    {
+      "label": "Followers",
+      "value": 200000,
+      "trend": "+8.2%",
+      "color": "blue",
+      "icon": "Profile",
+      "spark": [
+        20,
+        22,
+        21,
+        27,
+        25,
+        29,
+        33
+      ]
+    },
+    {
+      "label": "Following",
+      "value": 10000,
+      "trend": "+3.1%",
+      "color": "green",
+      "icon": "Add-User",
+      "spark": [
+        14,
+        13,
+        17,
+        16,
+        20,
+        19,
+        22
+      ]
+    },
+    {
+      "label": "Saved Post",
+      "value": 112,
+      "trend": "+18.7%",
+      "color": "red",
+      "icon": "Bookmark",
+      "spark": [
+        5,
+        9,
+        7,
+        14,
+        12,
+        18,
+        23
+      ]
+    }
+  ],
+  "visits": {
+    "12M": {
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "now": [
+        8,
+        17,
+        12,
+        11,
+        14,
+        19,
+        24.8,
+        16,
+        13,
+        15,
+        22,
+        18
+      ],
+      "prev": [
+        4,
+        10,
+        11,
+        9,
+        6.5,
+        12,
+        18.2,
+        12,
+        9,
+        10,
+        14,
+        8
+      ]
+    },
+    "1D": {
+      "labels": ["12a", "4a", "8a", "12p", "4p", "8p"],
+      "now": [0.2, 0.1, 0.5, 0.9, 0.7, 0.4],
+      "prev": [0.1, 0.1, 0.3, 0.6, 0.6, 0.3]
+    },
+    "30D": {
+      "labels": [
+        "Week 1",
+        "Week 2",
+        "Week 3",
+        "Week 4"
+      ],
+      "now": [
+        6,
+        8,
+        7,
+        9
+      ],
+      "prev": [
+        5,
+        6,
+        7,
+        6
+      ]
+    },
+    "7D": {
+      "labels": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "now": [
+        1.1,
+        1.4,
+        1.2,
+        1.8,
+        1.6,
+        2.1,
+        1.9
+      ],
+      "prev": [
+        0.9,
+        1.0,
+        1.3,
+        1.2,
+        1.4,
+        1.5,
+        1.3
+      ]
+    }
+  },
+  "regions": [
+    {
+      "name": "Indonesia",
+      "visits": 1025,
+      "color": "#6366f1"
+    },
+    {
+      "name": "Europe",
+      "visits": 862,
+      "color": "#34d399"
+    },
+    {
+      "name": "India",
+      "visits": 625,
+      "color": "#22d3ee"
+    },
+    {
+      "name": "America",
+      "visits": 375,
+      "color": "#f43f5e"
+    }
+  ],
+  "comments": [
+    {
+      "name": "Si Cantik",
+      "face": 5,
+      "text": "Congratulations on your graduation!",
+      "status": "New",
+      "tone": "success"
+    },
+    {
+      "name": "Si Ganteng",
+      "face": 2,
+      "text": "Can you make a tutorial for this design?",
+      "status": "Pending",
+      "tone": "warning"
+    },
+    {
+      "name": "Singh Eknoor",
+      "face": 8,
+      "text": "What a stunning design!",
+      "status": "Replied",
+      "tone": "primary"
+    },
+    {
+      "name": "Rani Jhadav",
+      "face": 3,
+      "text": "How did you learn to do this?",
+      "status": "Pending",
+      "tone": "warning"
+    }
+  ],
+  "viewer": {
+    "name": "Vinay Kumar",
+    "first": "Vinay",
+    "plan": "Free Plan",
+    "face": 2
+  },
+  "topContent": [
+    {
+      "title": "Building Better Interfaces",
+      "views": "2.4k",
+      "date": "12 Apr, 2026",
+      "trend": "+24%",
+      "thumb": ["#6d28d9", "#0f0a2e"],
+      "spark": [4, 7, 5, 9, 8, 12, 15]
+    },
+    {
+      "title": "Modern Web Design Trends",
+      "views": "1.8k",
+      "date": "8 Apr, 2026",
+      "trend": "+18%",
+      "thumb": ["#334155", "#1e1b4b"],
+      "spark": [6, 5, 8, 7, 10, 9, 13]
+    }
+  ],
+  "quickActions": [
+    { "label": "Create Post", "icon": "pencil-fill", "color": "#a78bfa" },
+    { "label": "Upload Media", "icon": "image", "color": "#38bdf8" },
+    { "label": "View Analytics", "icon": "bar-chart-fill", "color": "#818cf8" },
+    { "label": "Settings", "icon": "gear-fill", "color": "#6366f1" }
+  ],
+  "user": {
+    "name": "John Doe",
+    "handle": "@johnducky",
+    "face": 1
+  },
+  "messages": [
+    {
+      "name": "Hank Schrader",
+      "face": 4,
+      "ago": "2m",
+      "text": "Can we talk about the new feature?"
+    },
+    {
+      "name": "Dean Winchester",
+      "face": 5,
+      "ago": "15m",
+      "text": "Hey, loved your latest update."
+    },
+    {
+      "name": "John Dodol",
+      "face": 1,
+      "ago": "1h",
+      "text": "Thanks for the quick reply!"
+    }
+  ],
+  "visitors": {
+    "labels": [
+      "Male",
+      "Female"
+    ],
+    "values": [
+      70,
+      30
+    ]
+  }
+}
