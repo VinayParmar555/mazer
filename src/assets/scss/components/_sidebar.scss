@@ -259,6 +259,10 @@
         border-radius: 8px;
     }
 }
+// short screens: drop the upgrade card so the menu keeps its room
+@media screen and (max-height: 720px) {
+    .sidebar-upgrade { display: none; }
+}
 .sidebar-user {
     display: flex;
     align-items: center;
