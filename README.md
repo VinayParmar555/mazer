@@ -1,136 +1,126 @@
-<h1 align="center">Mazer Dashboard</h1>
+# Mazer Dashboard: Customized
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A customized version of [Mazer](https://github.com/zuramai/mazer), the free and open-source Bootstrap 5 admin dashboard template (MIT). The goal of this project was to take an existing real-world codebase, adapt its UI to a supplied layout and style, and make the components display data from an external JSON source.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+The original 3D scroll effects (glowing ribbon, rise and sink animations, drifting background) were kept exactly as they were. All new cards use the same effects.
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+## Screenshots
 
-</div>
+**Desktop**
 
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
+| Dark mode | Light mode |
+| --- | --- |
+| ![Dark mode](docs/screenshots/dashboard-dark.png) | ![Light mode](docs/screenshots/dashboard-light.png) |
 
+**Tablet and mobile**
 
-## Installation
+| Tablet (768px) | Mobile (about 400px) |
+| --- | --- |
+| ![Tablet](docs/screenshots/dashboard-tablet.png) | ![Mobile](docs/screenshots/dashboard-mobile.png) |
 
-### Using a ready-made built (recommended)
+## What was changed
 
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
+### UI and layout (`src/index.html`, `src/layouts/sidebar.html`, `src/assets/scss/components/_sidebar.scss`)
 
-### Building yourself
+- **Header:** a "Good morning" pill (changes with the time of day), a large "Welcome back, Vinay!" with a purple gradient name, a search box with a Ctrl/Cmd+K hint, a notification bell with a red dot, and an avatar.
+- **Stat cards:** four cards (Profile Views, Followers, Following, Saved Post) with an icon, a large value, a green/red trend with an up/down arrow, and a full-width sparkline along the bottom.
+- **Profile Analytics chart:** an area chart with two series (Views and Visitors), range buttons, a calendar button and a formatted tooltip.
+- **Right column:** a user card, a Recent Messages card with a "Start Conversation" button, and a Pro promo card.
+- **New row:** Top Performing Content (with sparklines) and Quick Actions tiles.
+- **Visits by Region:** one row per region with a flag, a coloured progress bar, the share in percent and the visit count (for example `32.5%` and `1.2K`).
+- **Visitors Profile:** a donut ring (a CSS `conic-gradient` built from the data, so it always fits the card) with the total in the centre (`1.2M Total Visitors`), a legend with each share and count, and a trend panel (`+12.8% vs. previous period`) with a sparkline. The shares, the total and the compact numbers are calculated from the raw counts in `data.json`.
+- **Sidebar:** an "Upgrade to Pro" card and a user footer pinned to the bottom, on every page.
+- **Theme:** a purple/indigo dark theme, with light mode supported. The glow ribbon is hidden in light mode.
 
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
+### Data binding (`src/assets/static/data.json`, `src/assets/static/js/pages/dashboard.js`)
+
+All dashboard content is loaded from `data.json` with `fetch` and rendered with small template functions. Nothing is hardcoded in the HTML.
+
+### Interactions (client-side only, no backend)
+
+- **Search:** filters Recent Messages, Latest Comments and Top Performing Content as you type, shows a result count, and clears with Esc. Ctrl/Cmd+K focuses the box.
+- **Bell:** opens a dropdown of notifications from `data.json`. Opening it clears the red dot. It closes on an outside click or Esc.
+- **Start Conversation:** opens a form with a recipient list built from the messages in `data.json`. Sending adds the message to the top of the list (text is HTML-escaped).
+- **Chart range buttons:** switch the chart between the 1D, 7D, 30D and 12M series in `data.json`.
+
+### Responsive and theme polish
+
+- Checked on phone and tablet widths, in both dark and light mode.
+- The Ctrl K hint is hidden on phones, where there is no keyboard.
+- The sidebar Upgrade card is hidden on short screens so the menu doesn't need to scroll.
+- Chart grid lines use a translucent colour that works in both themes.
+
+## Commit history
+
+| Commit | Description |
+| --- | --- |
+| `feat: add scroll-driven glowing line behind dashboard cards` | `glow-line.js`: the 3D glow ribbon |
+| `feat: update dashboard charts with sparklines and range toggle` | Chart rewrite with sparklines and range buttons |
+| `feat: redesign dashboard layout and dark theme` | New dashboard layout and dark theme |
+| `feat: add upgrade card and user footer to sidebar` | Sidebar Upgrade card and user footer |
+| `feat: bind dashboard to data.json with fetch and render new widgets` | Data layer: `data.json` and render functions |
+| `feat: redesign dashboard header, cards, chart and promo layout` | Header, stat cards, chart card and promo layout |
+| `feat: add working search, notifications dropdown and compose box` | Search, bell and compose box |
+| `fix: stop search icon overlapping placeholder text` | Search icon spacing |
+| `fix: hide Ctrl K shortcut hint on phones` | Mobile polish |
+| `fix: hide sidebar upgrade card on short screens` | Short-screen polish |
+| `fix: make chart grid lines readable in light mode` | Light mode polish |
+| `feat: add region percentages, flags and visitor totals to data.json` | New data shape for regions and Visitors Profile |
+| `feat: render region rows, visitors donut and trend from data` | Render functions for the new cards, plus a guard for other layout pages |
+| `feat: redesign stat cards, visits by region and visitors profile` | Markup and styles for the three updated areas |
+| `docs: add dashboard screenshots` | Dark, light, tablet and mobile screenshots |
+| `docs: rewrite README for the customization` | This README |
+
+## How the data flows
+
+```
+data.json  ->  fetch()  ->  renderHeader / renderLists / renderCharts  ->  wireInteractions
 ```
 
-2. Install dependencies
+1. `src/assets/static/data.json` holds all content. At build time it is copied to `dist/assets/static/data.json`.
+2. `dashboard.js` fetches it from `DATA_URL` (`assets/static/data.json`) in `loadDashboard()`.
+3. If the request fails, an error message is shown on the page instead of an empty dashboard.
+4. `renderHeader` sets the greeting, welcome name and avatar. `renderLists` builds the stat cards, messages, comments, regions, the Visitors Profile donut, legend and trend, top content and quick actions. `renderCharts` creates the ApexCharts (the sparklines and the main area chart). `wireInteractions` attaches search, the bell and the compose box.
+5. Every value is escaped (`esc()`) before it goes into HTML.
+
+`data.json` sections: `stats`, `visits` (12M / 1D / 30D / 7D), `regions`, `comments`, `viewer`, `topContent`, `notifications`, `quickActions`, `user`, `messages`, `visitors`.
+
+**Switching to a real API:** change `DATA_URL` in `dashboard.js` to an endpoint that returns JSON in the same shape. No other code needs to change.
+
+## Setup
+
+Requirements: a current Node.js LTS release.
+
 ```sh
-yarn install
-# OR
+git clone https://github.com/VinayParmar555/mazer
+cd mazer
 npm install
-```
-
-3. Run it locally
-```sh
 npm run dev
 ```
 
-4. Open `http://localhost:5173` in your browser
+Open the address Vite prints (usually `http://localhost:5173`).
 
-### Building with Docker
+To build and preview the production version:
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
+```sh
+npm run build
+npm run preview
 ```
 
-#### CDN Prefix
+Open the preview through `npm run preview`, not by double-clicking `dist/index.html`. The dashboard loads `data.json` with `fetch`, which does not work from a `file://` address.
 
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
+## Known limitations
 
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
+- **UI-only placeholders:** the calendar button, the Quick Actions tiles, the "View all" links, "View Profile", "Upgrade to Pro" and the three-dot icon on Visitors Profile do not do anything yet.
+- **Dummy data:** all names, numbers and messages in `data.json` are sample data. Messages sent from the compose box are not saved and disappear on refresh.
+- **Placeholder thumbnails:** the Top Performing Content thumbnails are gradients, not images.
+- **Windows build message:** `npm run build` may end with `No files matching the pattern: "'dist/*.html'"` from the Prettier step. This is a quoting problem in the original template's `prettify` script on Windows. The build output in `dist/` is complete.
+- The `type="module"` warnings printed during the build come from the original template's pages and are harmless.
 
-## Community Mazer-based open sources
+## Tech stack
 
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
+Bootstrap 5.3.3, SCSS, vanilla JavaScript (ES6, async/await, `fetch`), ApexCharts, Bootstrap Icons, Vite 5 and Nunjucks templates.
 
-## Contributing
+## Credits and license
 
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+Based on [Mazer](https://github.com/zuramai/mazer) by [Saugi](https://saugi.me) (`zuramai`), released under the [MIT License](./LICENSE). The customizations in this repository are also shared under the MIT License.
