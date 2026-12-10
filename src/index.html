@@ -35,6 +35,7 @@
     .bell { position: relative; border-radius: 12px; }
     .bell::after { content: ""; position: absolute; top: 6px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #f43f5e; }
     .viewer-face { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+    @media (max-width: 575.98px) { .search-box kbd { display: none; } .search-box #global-search { padding-right: .75rem !important; } }
     .bell.read::after { display: none; }
     .notif-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: 85vw; z-index: 1000; padding: .6rem .4rem .4rem; border-radius: 14px; background: var(--bs-body-bg, #fff); border: 1px solid rgba(128,128,160,.3); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
     html[data-bs-theme="dark"] .notif-menu { background: #12121e; }
