@@ -27,6 +27,12 @@ const messageRow = (m) => `
       </div>
     </div>`
 
+// 1200 -> "1.2K", 945 -> "945", 756000 -> "756K", 1210000 -> "1.2M"
+const compact = (n) =>
+  n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e5 ? `${Math.round(n / 1e3)}K` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}K` : String(n)
+// region bars are drawn at percent x BAR_SCALE of the track, so the top region fills about half of it
+const BAR_SCALE = 1.4
+
 function renderLists(data) {
   fill("stats", data.stats, (s, i) => `
     <div class="col-12 col-sm-6 col-xl-3">
@@ -35,7 +41,6 @@ function renderLists(data) {
           <div class="d-flex align-items-center gap-2 mb-3">
             <div class="stats-icon ${esc(s.color)}"><i class="iconly-bold${esc(s.icon)}"></i></div>
             <h6 class="text-muted mb-0 flex-grow-1">${esc(s.label)}</h6>
-            <i class="bi bi-three-dots text-muted small" aria-hidden="true"></i>
           </div>
           <div class="d-flex align-items-center flex-wrap gap-2">
             <h5 class="mb-0">${s.value.toLocaleString("en-US")}</h5>
@@ -46,13 +51,39 @@ function renderLists(data) {
       </div>
     </div>`)
 
-  const total = data.regions.reduce((sum, r) => sum + r.visits, 0)
-  fill("region-bar", data.regions, (r) => `<div style="width:${(r.visits / total) * 100}%;background:${esc(r.color)}"></div>`)
   fill("regions", data.regions, (r) => `
-    <div class="d-flex justify-content-between py-2 border-bottom">
-      <span><i class="bi bi-square-fill me-2" style="color:${esc(r.color)}"></i>${esc(r.name)}</span>
-      <strong>${esc(r.visits)}</strong>
+    <div class="region-row">
+      <img class="flag" src="assets/static/images/flags/${esc(r.flag)}.svg" alt="">
+      <span>${esc(r.name)}</span>
+      <div class="region-track"><div style="width:${Math.min(r.percent * BAR_SCALE, 100)}%;background:${esc(r.color)}"></div></div>
+      <strong>${r.percent.toFixed(1)}%</strong>
+      <span class="text-muted region-count">${compact(r.visits)}</span>
     </div>`)
+
+  // visitors profile: centred total, legend with share and count, and the trend panel
+  const v = data.visitors
+  const visitorTotal = v.values.reduce((sum, n) => sum + n, 0)
+  document.getElementById("visitors-total").textContent = compact(visitorTotal)
+  // the ring is a CSS conic-gradient built from the shares, so it always fits the card
+  let from = 0
+  const ringStops = v.values.map((n, i) => {
+    const to = from + (n / visitorTotal) * 100
+    const stop = `${v.colors[i]} ${from}% ${to}%`
+    from = to
+    return stop
+  })
+  document.getElementById("visitors-donut").style.background = `conic-gradient(${ringStops.join(", ")})`
+  fill("visitors-legend", v.labels, (label, i) => `
+    <div class="legend-row">
+      <span class="legend-dot" style="background:${esc(v.colors[i])}"></span>
+      <span class="flex-grow-1">${esc(label)}</span>
+      <strong>${((v.values[i] / visitorTotal) * 100).toFixed(1)}%</strong>
+      <span class="text-muted legend-count">${compact(v.values[i])}</span>
+    </div>`)
+  const visitorsDown = String(v.trend.value).trim().startsWith("-")
+  document.getElementById("visitors-trend").innerHTML = `
+    <div class="fw-bold ${visitorsDown ? "text-danger" : "text-success"}"><i class="bi bi-graph-${visitorsDown ? "down" : "up"}-arrow"></i> ${esc(v.trend.value)}</div>
+    <small class="text-muted">${esc(v.trend.label)}</small>`
 
   fill("comments", data.comments, (c) => `
     <div class="d-flex align-items-center gap-3 py-2 border-bottom">
@@ -116,7 +147,7 @@ function renderCharts(data) {
   document.querySelectorAll(".spark").forEach((el, i) => {
     const s = data.stats[i]
     new ApexCharts(el, {
-      chart: { type: "area", height: 60, sparkline: { enabled: true } },
+      chart: { type: "area", height: 44, sparkline: { enabled: true } },
       series: [{ name: s.label, data: s.spark }],
       colors: [sparkColors[s.color]],
       stroke: { curve: "smooth", width: 2 },
@@ -175,14 +206,13 @@ function renderCharts(data) {
     })
   })
 
-  new ApexCharts(document.getElementById("chart-visitors-profile"), {
-    ...base,
-    chart: { ...base.chart, type: "donut", height: 280 },
-    series: data.visitors.values,
-    labels: data.visitors.labels,
-    colors: ["#6366f1", "#22d3ee"],
-    stroke: { width: 0 },
-    legend: { position: "bottom" },
+  new ApexCharts(document.getElementById("visitors-spark"), {
+    chart: { type: "area", height: 44, width: 90, sparkline: { enabled: true } },
+    series: [{ name: "Visitors", data: data.visitors.trend.spark }],
+    colors: ["#8b5cf6"],
+    stroke: { curve: "smooth", width: 2 },
+    fill: area,
+    tooltip: { enabled: false },
   }).render()
 }
 
@@ -264,6 +294,8 @@ function wireInteractions(data) {
 }
 
 async function loadDashboard() {
+  // other layout pages also load this file but have no dashboard markup, so do nothing there
+  if (!document.getElementById("stats")) return
   try {
     const res = await fetch(DATA_URL)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
