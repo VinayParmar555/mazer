@@ -14,9 +14,16 @@ The original 3D scroll effects (glowing ribbon, rise and sink animations, drifti
 
 **Tablet and mobile**
 
-| Tablet (768px) | Mobile (about 400px) |
-| --- | --- |
-| ![Tablet](docs/screenshots/dashboard-tablet.png) | ![Mobile](docs/screenshots/dashboard-mobile.png) |
+<table>
+  <tr>
+    <th align="center">Tablet (768px)</th>
+    <th align="center">Mobile (about 400px)</th>
+  </tr>
+  <tr>
+    <td valign="top" align="center"><img src="docs/screenshots/dashboard-tablet.png" alt="Tablet view" width="480"></td>
+    <td valign="top" align="center"><img src="docs/screenshots/dashboard-mobile.png" alt="Mobile view" width="260"></td>
+  </tr>
+</table>
 
 ## What was changed
 
@@ -66,10 +73,8 @@ All dashboard content is loaded from `data.json` with `fetch` and rendered with 
 | `fix: hide sidebar upgrade card on short screens` | Short-screen polish |
 | `fix: make chart grid lines readable in light mode` | Light mode polish |
 | `feat: add region percentages, flags and visitor totals to data.json` | New data shape for regions and Visitors Profile |
-| `feat: render region rows, visitors donut and trend from data` | Render functions for the new cards, plus a guard for other layout pages |
-| `feat: redesign stat cards, visits by region and visitors profile` | Markup and styles for the three updated areas |
-| `docs: add dashboard screenshots` | Dark, light, tablet and mobile screenshots |
-| `docs: rewrite README for the customization` | This README |
+| `feat: redesign region, visitors and stat cards` | Render functions and markup for Visits by Region, Visitors Profile and the stat cards, plus a guard for other layout pages |
+| `docs: add README and screenshots` | This README and the dark, light, tablet and mobile screenshots |
 
 ## How the data flows
 
